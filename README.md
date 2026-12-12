@@ -1,4 +1,5 @@
-# stocktracker
+# tea tracker 
+(does this imply that people who take masculinizing hrt are all brits?)
 
 A small Django project: **scrape -> database -> pretty page**.
 built to be read, taken apart, mangled if you would like. everything you'd want to change is in `config.py`.
