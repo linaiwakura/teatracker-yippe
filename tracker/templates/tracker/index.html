@@ -1,0 +1,42 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}{{ title }} | {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <header>
+    <h1>// {{ title }}</h1>
+    <span class="count">{{ total }} listing{{ total|pluralize }}</span>
+  </header>
+
+  <nav class="tabs" aria-label="Filter by region">
+    <a href="?" class="{% if not current %}active{% endif %}">everywhere <small>{{ total }}</small></a>
+    {% for r in regions %}
+      <a href="?region={{ r.name|urlencode }}" class="{% if current == r.name %}active{% endif %}">{{ r.name }} <small>{{ r.count }}</small></a>
+    {% endfor %}
+  </nav>
+
+  <div class="grid">
+    {% for l in listings %}
+      <article class="card {{ l.level }}">
+        <div class="left">
+          <span class="dot"></span>
+          <div>
+            {% if l.url %}<a class="name" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.title }}</a>
+            {% else %}<span class="name">{{ l.title }}</span>{% endif %}
+            <span class="vendor">{{ l.source }} <span class="tag">{{ l.region }}</span></span>
+          </div>
+        </div>
+        <div class="right">
+          <span class="price">{{ l.price }}</span>
+          <span class="stock">{{ l.stock_label }}</span>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty">Nothing in stock. Run <code>python manage.py scrape</code> or check your selectors in config.py.</div>
+    {% endfor %}
+  </div>
+
+  <footer>{% if last_run %}last scraped {{ last_run|timesince }} ago{% else %}never scraped{% endif %}</footer>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site_name }}{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+<body>
+<div class="layout">
+
+  {% include "tracker/_sidebar.html" %}
+
+  <main class="content">
+    {# every page fills this slot with its own content #}
+    {% block content %}{% endblock %}
+  </main>
+
+</div>
+</body>
+</html>

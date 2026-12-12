@@ -1,0 +1,16 @@
+{# The sidebar. Its links come from NAV in config.py (built in tracker/context.py). #}
+<aside class="sidebar">
+  <a class="site-name" href="{% url 'index' %}">{{ site_name }}</a>
+
+  <nav class="menu" aria-label="Pages">
+    {% for group in nav %}
+      <p class="menu-heading">{{ group.heading }}</p>
+      {% for link in group.links %}
+        <a href="{{ link.url }}"
+           class="menu-link{% if link.active %} active{% endif %}"
+           {% if link.active %}aria-current="page"{% endif %}
+           {% if link.external %}target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a>
+      {% endfor %}
+    {% endfor %}
+  </nav>
+</aside>

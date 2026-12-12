@@ -1,0 +1,396 @@
+/* ==========================================================================
+   STOCKTRACKER STYLES
+   Most of what you'd want to change is in section 1 (THEME).
+   Edit a value, save, refresh the browser (Ctrl+F5 if it looks cached).
+   ========================================================================== */
+
+/* font: swap the family name here AND in --font below */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+
+
+/* ==========================================================================
+   1. THEME  <- start here
+   ========================================================================== */
+:root {
+  /* --- colors --- */
+  --bg:         #1a1b53;                    /* page background (behind the glows) */
+  --glow-1:     #397591;                    /* top-left background glow */
+  --glow-2:     #5a2e86;                    /* bottom-right background glow */
+  --panel:      rgba(25, 24, 30, 0.93);      /* main box behind everything */
+  --card:       #1b1a21;                    /* each product card */
+  --line:       #abbbc0;                    /* borders and grid lines */
+  --text:       #f0e9ea;                    /* product names */
+  --muted:      #8d8386;                    /* vendor names, labels, footer */
+  --ok:         #3fbf3f;                    /* prices, normal stock, active tab */
+  --low:        #f0b429;                    /* stock below LOW_THRESHOLD */
+  --critical:   #ff4d8d;                    /* stock at or below CRITICAL_THRESHOLD */
+
+  /* --- typography --- */
+  --font:           "Space Grotesk", monospace;
+  --letter-spacing: .04em;
+  --size-base:      20px;
+  --size-title:     30px;                   /* page heading */
+  --size-name:      22px;                   /* product name */
+  --size-price:     24px;
+  --size-small:     18px;                   /* vendor, stock, tabs */
+
+  /* --- shape and spacing --- */
+  --columns:        3;                      /* cards per row on desktop */
+  --max-width:      1180px;                 /* width of the main content area */
+  --sidebar-width:  240px;                  /* width of the left menu */
+  --border-width:   2px;                    /* panel border and grid lines */
+  --radius:         0px;                    /* try 8px for rounded corners */
+  --card-padding:   16px 18px;
+  --card-min-height: 84px;
+
+  /* --- warning effects --- */
+  --glow-speed:     2s;                     /* amber "low" pulse */
+  --blink-speed:    1s;                     /* pink "critical" blink */
+}
+
+
+/* ==========================================================================
+   2. PAGE
+   ========================================================================== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 10%, var(--glow-1) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 90%, var(--glow-2) 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--size-base);
+  letter-spacing: var(--letter-spacing);
+}
+
+.panel {
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;                         /* keeps rounded corners clean */
+  .panel + .panel { margin-top: 24px; }
+}
+
+
+/* ==========================================================================
+   3. HEADER
+   ========================================================================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: var(--border-width) solid var(--line);
+}
+
+h1 {
+  margin: 0;
+  font-weight: normal;
+  font-size: var(--size-title);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+/* the little pink square before the title */
+h1::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 12px;
+  background: var(--critical);
+}
+
+.count {
+  color: var(--muted);
+  font-size: var(--size-small);
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   4. REGION TABS (the filter buttons above the grid)
+   ========================================================================== */
+/* (class .tabs, not the sidebar) */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: var(--border-width) solid var(--line);
+}
+.tabs a {
+  padding: 3px 12px;
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: var(--size-small);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.tabs a small { margin-left: 6px; font-size: inherit; opacity: .6; }
+.tabs a:hover { color: var(--text); }
+.tabs a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.tabs a.active {
+  color: var(--ok);
+  border-color: var(--ok);
+  background: rgba(63, 191, 63, .12);
+}
+
+
+/* ==========================================================================
+   5. CARD GRID
+   The grid's background shows through the gaps, which makes the lines.
+   ========================================================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: var(--border-width);
+  background: var(--line);
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: var(--card-min-height);
+  padding: var(--card-padding);
+  background: var(--card);
+}
+
+/* left side: dot + name + vendor */
+.left { display: flex; gap: 12px; min-width: 0; }
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 8px;
+  background: var(--ok);
+}
+
+.name {
+  color: var(--text);
+  font-size: var(--size-name);
+  line-height: 1.1;
+  text-decoration: none;
+}
+a.name:hover { text-decoration: underline; }
+
+.vendor {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--size-small);
+  text-transform: uppercase;
+}
+
+/* the little [US] / [INTL] box */
+.tag {
+  margin-left: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--muted);
+  font-size: 14px;
+  vertical-align: 2px;
+}
+
+/* right side: price + stock */
+.right { flex: none; text-align: right; }
+.price { color: var(--ok); font-size: var(--size-price); }
+.stock { display: block; margin-top: 4px; color: var(--muted); font-size: var(--size-small); }
+
+
+/* ==========================================================================
+   6. WARNING EFFECTS
+   .low      = below LOW_THRESHOLD       -> amber glow
+   .critical = at/below CRITICAL_THRESHOLD -> pink blink
+   .out      = sold out (only if SHOW_SOLD_OUT = True) -> dimmed
+   ========================================================================== */
+.low .dot {
+  background: var(--low);
+  box-shadow: 0 0 8px var(--low);
+  animation: glow var(--glow-speed) ease-in-out infinite;
+}
+.low .stock {
+  color: var(--low);
+  text-shadow: 0 0 8px var(--low);
+  animation: glow var(--glow-speed) ease-in-out infinite;
+}
+
+.critical { box-shadow: inset 3px 0 0 var(--critical); }   /* pink bar on the card's left edge */
+.critical .dot {
+  background: var(--critical);
+  box-shadow: 0 0 10px var(--critical);
+  animation: blink var(--blink-speed) steps(2, start) infinite;
+}
+.critical .stock {
+  color: var(--critical);
+  text-shadow: 0 0 10px var(--critical);
+  animation: blink var(--blink-speed) steps(2, start) infinite;
+}
+
+.out { opacity: .4; }
+.out .dot { background: var(--muted); }
+
+@keyframes glow  { 50% { opacity: .45; } }   /* fades to 45% */
+@keyframes blink { 50% { opacity: 0; } }     /* fully disappears */
+
+/* respect people who turn animations off in their OS */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
+
+
+/* ==========================================================================
+   LAYOUT: sidebar on the left, content on the right
+   ========================================================================== */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: calc(var(--max-width) + var(--sidebar-width) + 24px);
+  margin: 0 auto;
+}
+
+.content { min-width: 0; }
+
+
+/* ==========================================================================
+   SIDEBAR MENU (links come from NAV in config.py)
+   ========================================================================== */
+.sidebar {
+  position: sticky;                          /* stays put while the page scrolls */
+  top: 32px;
+  padding: 18px 14px 14px;
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.site-name {
+  display: block;
+  padding: 0 10px 14px;
+  color: var(--text);
+  font-size: var(--size-title);
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.menu-heading {                              /* "// track", "// about" */
+  margin: 16px 10px 6px;
+  color: var(--muted);
+  font-size: var(--size-small);
+  text-transform: uppercase;
+}
+
+.menu-link {
+  display: block;
+  padding: 6px 10px;
+  border: var(--border-width) solid transparent;   /* reserves space so the active box doesn't shift things */
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: var(--size-small);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.menu-link::before {                         /* the small square before each link */
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 12px;
+  background: currentColor;
+}
+.menu-link:hover { color: var(--text); }
+.menu-link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.menu-link.active {                          /* the page you're on */
+  border-color: var(--text);
+  background: rgba(255, 255, 255, .06);
+  color: var(--text);
+}
+
+
+/* ==========================================================================
+   TEXT PAGES (about, what i track)
+   ========================================================================== */
+.prose {
+  max-width: 70ch;
+  padding: 8px 24px 24px;
+  line-height: 1.25;
+}
+.prose h2 {
+  margin: 24px 0 6px;
+  color: var(--ok);
+  font-size: var(--size-name);
+  font-weight: normal;
+  text-transform: uppercase;
+}
+.prose p { margin: 0 0 8px; }
+.prose a { color: var(--critical); }
+.prose ul { margin: 0; padding: 0; list-style: none; }
+.prose li { padding: 3px 0; }
+
+.chip {                                      /* keyword pills */
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+}
+.swatch {                                    /* little colour squares in the legend */
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+}
+.swatch-ok       { background: var(--ok); }
+.swatch-low      { background: var(--low);      box-shadow: 0 0 8px var(--low); }
+.swatch-critical { background: var(--critical); box-shadow: 0 0 8px var(--critical); }
+
+
+/* ==========================================================================
+   7. EMPTY STATE + FOOTER
+   ========================================================================== */
+.empty {
+  grid-column: 1 / -1;
+  padding: 40px;
+  background: var(--card);
+  color: var(--muted);
+  text-align: center;
+}
+
+footer {
+  padding: 12px 20px;
+  border-top: var(--border-width) solid var(--line);
+  color: var(--muted);
+  font-size: 17px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   8. SMALLER SCREENS
+   Changing --columns here controls how many cards per row on tablets / phones.
+   ========================================================================== */
+@media (max-width: 900px) {
+  :root { --columns: 2; }
+
+  .layout { grid-template-columns: 1fr; }          /* sidebar goes on top */
+  .sidebar { position: static; }
+  .menu { display: flex; flex-wrap: wrap; gap: 6px; }
+  .menu-heading { width: 100%; margin: 10px 4px 0; }
+}
+
+@media (max-width: 600px) {
+  :root { --columns: 1; }
+  header { flex-direction: column; align-items: flex-start; gap: 6px; }
+}

@@ -1,0 +1,34 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}what i track | {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <header><h1>// what i track</h1></header>
+
+  <div class="prose">
+    <h2>the idea</h2>
+    <p>tea listings! the title describe what the product is, the subtext explains where it's from. you can filter the listings by region.</p>
+
+    <h2>how to read the warnings</h2>
+    <ul>
+      <li><span class="swatch swatch-ok"></span> normal: plenty in stock</li>
+      <li><span class="swatch swatch-low"></span> glowing amber: fewer than {{ low }} left</li>
+      <li><span class="swatch swatch-critical"></span> blinking pink: {{ critical }} or fewer left</li>
+    </ul>
+
+    {# the next two sections are NOT hardcoded: the view reads them from config.py #}
+    <h2>keywords</h2>
+    <p>
+      {% for k in keywords %}<span class="chip">{{ k }}</span>{% empty %}everything on each page{% endfor %}
+    </p>
+
+    <h2>shops checked</h2>
+    <ul>
+      {% for s in sources %}
+        <li>{{ s.name }} <span class="tag">{{ s.region }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
