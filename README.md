@@ -57,3 +57,4 @@ Respect each site's robots.txt and terms.
 - Make the scraper store a history of checks instead of overwriting one row.
 
 inspired by the beloveds at diyhrt.coffee <3
+yes, the naming convention is intentional.
