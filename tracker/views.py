@@ -5,7 +5,7 @@ from .models import Listing
 
 
 def index(request):
-    listings = Listing.objects.all()
+    listings = Listing.objects.all().order_by("-in_stock", "title", "source")
     if not config.SHOW_SOLD_OUT:
         listings = listings.filter(in_stock=True)
 

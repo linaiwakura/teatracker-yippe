@@ -11,7 +11,7 @@ After changing it, run:   python manage.py scrape
 # ---------------------------------------------------------------------------
 # Only listings whose title contains one of these words are kept (case-insensitive).
 # Leave the list empty ([]) to keep every listing on the page.
-KEYWORDS = ["switch", "keycap", "keyboard"]
+KEYWORDS = ["testosterone undecanoate", "testosterone cypionate", "testosterone enanthate", "testosterone gel", "cernos",]
 
 # ---------------------------------------------------------------------------
 # 2. WHERE TO LOOK
@@ -29,25 +29,45 @@ KEYWORDS = ["switch", "keycap", "keyboard"]
 #   link    : OPTIONAL selector for an <a> inside the card (makes the title clickable)
 #
 SOURCES = [
-    {
-        "name": "CLACKHAUS",
-        "region": "US",
-        "url": "demo/clackhaus.html",
-        "item": "div.product",
-        "title": "h2.name",
-        "price": "span.price",
-        "stock": "span.stock",
-        "link": "a.more",
+    { #injectables
+    "name": "Dragon Ordnance",
+    "region": "INTL (Chinese Warehouse)",
+    "url": "https://dragonordnance.com/category?tid=11",
+    "item":  "table.price-table tbody tr",   # every row in the table
+    "title": "td:nth-child(2)",              # 2nd cell: link text + the "250mg/20ml" span
+    "price": "td:nth-child(6)",              # 6th cell: US$68.0
+    "stock": "td:nth-child(4)",              # 4th cell: "In stock"
+    "link":  "td:nth-child(2) a",            # the <a> holding the /goods?code=... href
     },
-    {
-        "name": "TASTATUR",
-        "region": "INTL",
-        "url": "demo/tastatur.html",
-        "item": "li.card",
-        "title": ".card-title",
-        "price": ".card-price",
-        "stock": ".card-qty",
-        "link": None,
+    { #injectables
+    "name": "Purple Panda Labs",
+    "region": "INTL",
+    "url": "https://purplepandalabs.io/list?tid=15",
+    "item":  "table.category-goods-list tr.category-goods-content",
+    "title": "div.category-goods-item-title a",  # looks at the category
+    "price": "td:nth-child(3)",          # price, in us tho
+    "stock": "td.item-goods-stock",      # stock, a lot
+    "link":  "div.category-goods-item-title a",   # first link inside the row
+    },
+    { #injectables
+    "name": "DashPCT (Injectables)",
+    "region": "INTL (Indian Warehouse)",
+    "url": "https://dashpct.com/category?tid=39",
+    "item":  "table.price-table tbody tr",   # every row in the table
+    "title": "td:nth-child(2)",              # 2nd cell: link text + the "250mg/20ml" span
+    "price": "td:nth-child(6)",              # 6th cell: US$68.0
+    "stock": "td:nth-child(4)",              # 4th cell: "In stock"
+    "link":  "td:nth-child(2) a",            # the <a> holding the /goods?code=... href
+    },
+    { #injectables deus medical
+    "name": "DashPCT Deus Medical",
+    "region": "INTL (Indian Warehouse)",
+    "url": "https://dashpct.com/category?tid=67",
+    "item":  "table.price-table tbody tr",   # every row in the table
+    "title": "td:nth-child(2)",              # 2nd cell: link text + the "250mg/20ml" span
+    "price": "td:nth-child(6)",              # 6th cell: US$68.0
+    "stock": "td:nth-child(4)",              # 4th cell: "In stock"
+    "link":  "td:nth-child(2) a",            # the <a> holding the /goods?code=... href
     },
     # Copy one of the blocks above, paste it here, and point it at a real site.
 ]
@@ -56,7 +76,7 @@ SOURCES = [
 # 3. HOW TO READ "STOCK" TEXT
 # ---------------------------------------------------------------------------
 # If the stock text contains one of these, the item counts as sold out.
-SOLD_OUT_WORDS = ["sold out", "out of stock", "unavailable", "0 left"]
+SOLD_OUT_WORDS = ["sold out", "out of stock"]
 
 # If the stock text has no number (e.g. just "In stock"), it still counts as
 # available, but the card shows this label instead of a quantity.
@@ -71,7 +91,7 @@ CRITICAL_THRESHOLD = 1
 LOW_THRESHOLD = 10
 
 # Quantities at or above this are displayed as "100+" instead of the exact number.
-BIG_NUMBER_CAP = 100
+BIG_NUMBER_CAP = 250
 
 # ---------------------------------------------------------------------------
 # 5. DISPLAY + SCRAPER BEHAVIOUR

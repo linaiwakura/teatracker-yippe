@@ -34,6 +34,9 @@
   --size-price:     24px;
   --size-small:     18px;                   /* vendor, stock, tabs */
 
+  /* --- typography colours --- */
+  --h2_prose:  #6ac8ff;           
+
   /* --- shape and spacing --- */
   --columns:        3;                      /* cards per row on desktop */
   --max-width:      1180px;                 /* width of the main content area */
@@ -236,7 +239,7 @@ a.name:hover { text-decoration: underline; }
   animation: blink var(--blink-speed) steps(2, start) infinite;
 }
 
-.out { opacity: .4; }
+.out .left, .out .right { opacity: .4; filter: grayscale(1); }
 .out .dot { background: var(--muted); }
 
 @keyframes glow  { 50% { opacity: .45; } }   /* fades to 45% */
@@ -329,7 +332,7 @@ a.name:hover { text-decoration: underline; }
 }
 .prose h2 {
   margin: 24px 0 6px;
-  color: var(--ok);
+  color: var(--h2_prose);
   font-size: var(--size-name);
   font-weight: normal;
   text-transform: uppercase;
@@ -338,6 +341,12 @@ a.name:hover { text-decoration: underline; }
 .prose a { color: var(--critical); }
 .prose ul { margin: 0; padding: 0; list-style: none; }
 .prose li { padding: 3px 0; }
+.prose ul.bullets { padding-left: 22px; list-style: square; }
+.prose ul.bullets li::marker { color: var(--ok); }
+.prose h3 {
+  color: var(--h2_prose);
+  font-weight: normal;
+}
 
 .chip {                                      /* keyword pills */
   display: inline-block;

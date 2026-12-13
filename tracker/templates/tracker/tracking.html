@@ -26,9 +26,10 @@
     <h2>shops checked</h2>
     <ul>
       {% for s in sources %}
-        <li>{{ s.name }} <span class="tag">{{ s.region }}</span></li>
+        <li> <a href="{{s.url}}">{{ s.name }}</a> <span class="tag">{{ s.region }}</span></li>
       {% endfor %}
     </ul>
+    <h3> feel free to check for yourself if you think some stuff are missing from this listing!</h3>
   </div>
 </section>
 {% endblock %}
