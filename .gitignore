@@ -1,0 +1,20 @@
+# database (rebuilt by migrate + scrape)
+db.sqlite3
+
+# python
+__pycache__/
+*.pyc
+.teatracker/
+teatracker/
+
+# secrets and local settings
+.env
+
+# collected static files (if you set up collectstatic later)
+staticfiles/
+
+# editor and OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
